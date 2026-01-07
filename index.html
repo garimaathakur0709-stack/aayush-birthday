@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy 19th Birthday Aayush 💙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#111,#1f3b4d);
+  color:white;
+  text-align:center;
+}
+
+.container{
+  padding:30px 15px;
+  max-width:900px;
+  margin:auto;
+}
+
+h1{font-size:2.6em;}
+h2{font-weight:300;color:#9fd3c7;}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  padding:22px;
+  margin:25px 0;
+  border-radius:18px;
+}
+
+p{font-size:1.05em;line-height:1.8;}
+
+img{
+  width:100%;
+  border-radius:14px;
+  margin-top:15px;
+  animation: fade 1.5s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(15px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+#countdown{
+  font-size:1.4em;
+  color:#ffd369;
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:25px;
+  background:#ffd369;
+  font-size:1em;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+.hidden{
+  display:none;
+}
+
+footer{
+  margin-top:35px;
+  font-size:0.85em;
+  color:#ccc;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Happy 19th Birthday, Aayush 🎂</h1>
+<h2>Born on 24 February 2007</h2>
+
+<div class="card">
+<p>
+You’re calm where I’m chaos.
+I fight, complain, beat you <i>pyaar se</i> —
+and somehow you always handle me with patience.
+Honestly… respect. 😭
+</p>
+</div>
+
+<!-- PHOTOS -->
+<div class="card">
+<h2>Some Us Moments 🤍</h2>
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<p style="font-size:0.9em;">(Yes, I chose these. No, you can’t argue.)</p>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="card">
+<h2>Birthday Countdown ⏳</h2>
+<div id="countdown"></div>
+</div>
+
+<!-- HIDDEN MESSAGE -->
+<div class="card">
+<h2>One Last Thing 👀</h2>
+<button onclick="reveal()">Click only if you miss me</button>
+<p id="secret" class="hidden">
+You make me feel safe, valued, and cared for —
+and that’s rare. I hope this year gives you
+everything you deserve… and maybe a little more of me. 💙
+</p>
+</div>
+
+<footer>
+Made with love, teasing, and controlled drama.
+</footer>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="playMusic()">🎵 Play music</button>
+
+</div>
+
+<script>
+const birthday = new Date("February 24, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+  const now = new Date().getTime();
+  const d = birthday - now;
+
+  const days = Math.floor(d/(1000*60*60*24));
+  const hrs = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+  const mins = Math.floor((d%(1000*60*60))/(1000*60));
+  const secs = Math.floor((d%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML =
+    d>0 ? `${days}d ${hrs}h ${mins}m ${secs}s` : "It's your day 🎉";
+},1000);
+
+function reveal(){
+  document.getElementById("secret").style.display="block";
+}
+
+function playMusic(){
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+                              </html>
